@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# Check if a file argument was provided
+if [ -z "$1" ]; then
+    echo "Usage: $0 <log_file>"
+    exit 1
+fi
+
+LOGFILE=$1
+ERROR_COUNT=0
+WARN_COUNT=0
+
+echo "--- Analyzing Log File: $LOGFILE ---"
+
+# While-read loop to process file line by line
+while read -r line; do
+    # If-then checks for keywords
+    if [[ "$line" == *"ERROR"* ]]; then
+        ((ERROR_COUNT++))
+    fi
+    
+    if [[ "$line" == *"WARNING"* ]]; then
+        ((WARN_COUNT++))
+    fi
+done < "$LOGFILE"
+
+# Print the final summary
+echo "Analysis Complete."
+echo "Total Errors found  : $ERROR_COUNT"
+echo "Total Warnings found: $WARN_COUNT"

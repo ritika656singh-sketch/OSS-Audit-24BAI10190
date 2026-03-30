@@ -1,0 +1,23 @@
+#!/bin/bash
+
+echo "--- The Open Source Manifesto Generator ---"
+
+# Interactive questions using read
+read -p "What is your favrite thing about Open Source? " FAVE_PART
+read -p "What should big companies do for the community? " COMP_ROLE
+read -p "One word to describe the future of FOSS: " FOSS_FUTURE
+
+# Composing the paragraph with string concatenation
+MANIFESTO="On $(date), I declared that Open Source is great because of $FAVE_PART. 
+I believe companies must $COMP_ROLE to keep things fair. 
+The future of software is definitely $FOSS_FUTURE."
+
+# Writing to a .txt file
+echo "$MANIFESTO" > my_manifesto.txt
+
+# Alias concept (demonstrated via comment as requested)
+# Alias Tip: You could add 'alias gen="./manifesto_generator.sh"' to your .bashrc
+# so you can run this script just by typing 'gen' in the terminal.
+
+echo "------------------------------------------"
+echo "Your manifesto has been saved to my_manifesto.txt"
